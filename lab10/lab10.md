@@ -14,19 +14,13 @@
 
 În cadrul acestei lucrări de laborator s-a dezvoltat și testat modulul arsenal/aparare în depozitul Git Tehnici-de-Programare. Scopul principal a fost implementarea scripturilor parse_auth.py și detector.py pentru analiza fișierelor de jurnal de autentificare (ex. auth.log), identificarea tentativelor eșuate de autentificare pe adrese IP, detectarea atacurilor de tip Brute Force (pe baza depășirii unui prag prestabilit de încercări) și exportul structurat al rezultatelor în format JSON. De asemenea, lucrarea a inclus validarea codului prin suite automate de teste (pytest), gestionarea pachetelor Python prin fișiere __init__.py și sincronizarea corectă a modificărilor cu repozitoriul remote de pe GitHub prin rezolvarea divergențelor de Git.
 
-![captură](media/image1.png)
-
 *Fig-10.1*
 
 În această imagine este ilustrată etapa inițială de structurare a pachetului Python prin comanda mkdir -p arsenal/aparare și crearea fișierelor modulului (__init__.py, parse_auth.py, detector.py, test_detector.py). Este prezentată rularea suitei de teste pytest -q arsenal/aparare/test_detector.py (rezultat 2 passed in 0.02s). Se observă depanarea execuției modulelor Python, crearea fișierului de jurnal auth.log și rularea scripturilor parse_auth și detector pe fișierul de jurnal, cu afișarea numărului de eșecuri per IP (ex: 203.0.113.9: 13, 198.51.100.7: 2) și identificarea suspecților de Brute Force la depășirea pragului de 10 încercări. De asemenea, este prezentat flag-ul --json pentru structurarea rezultatelor.
 
-![captură](media/image2.png)
-
 *Fig-10.2*
 
 Această imagine prezintă finalul ieșirii în format JSON pentru detectorul de atacuri Brute Force și rerularea cu succes a suitei de teste unitare via pytest (2 passed in 0.01s). În continuare sunt ilustrate operațiunile de versionare a codului sursă: adăugarea fișierelor modificate în staging (git add arsenal/aparare), crearea commit-ului "aparare: parse_auth robust + detector brute force" și încercările de trimitere a modificărilor prin git push. Se observă respingerea push-ului de către GitHub (! [rejected] main -> main (fetch first)) din cauza existenței unor modificări la distanță (remote) ce nu se regăseau în depozitul local.
-
-![captură](media/image3.png)
 
 *Fig-10.3*
 
