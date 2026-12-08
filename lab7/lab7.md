@@ -26,19 +26,11 @@ Studierea și dezvoltarea modulului Python httpstools.py pentru automatizarea in
 
 - **Generarea rapoartelor HTTP și Autentificare:** Construirea funcției report(path) pentru sintetizarea metadatelor unei pagini web (stare, timp de răspuns, tip de conținut) și crearea funcției check_login(user, password) pentru verificarea autentificării de bază (*Basic Auth*).
 
-![captură](media/image1.png)
-
 *Fig. 7.1*
-
-![captură](media/image2.png)
 
 *Fig. 7.2*
 
-![captură](media/image3.png)
-
 *Fig. 7.3*
-
-![captură](media/image4.png)
 
 *Fig. 7.4*
 
