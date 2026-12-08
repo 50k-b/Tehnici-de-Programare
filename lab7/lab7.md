@@ -1,6 +1,64 @@
-# ====================================================================
-# httpstools.py (transcris din capturile raportului)
-# ====================================================================
+# Lucrarea de laborator Nr. 7
+
+*Ministerul Educației și Cercetării al Republicii Moldova · Universitatea Tehnică a Moldovei · Facultatea Calculatoare, Informatică și Microelectronică*
+
+**Disciplina:** Tehnici de programare  
+**Tema:** Utilitare HTTP și automatizări în Python: httpstools.py, sesiuni, cookie-uri și autentificare  
+**Efectuat de:** st. gr.SI – 262 Vicol Nadejda  
+**Verificat de:** asistent universitar Dumitrașcu Marius  
+**Chișinău – 2026**
+
+---
+
+## Sarcina lucrării
+
+Studierea și dezvoltarea modulului Python httpstools.py pentru automatizarea interacțiunilor prin protocolul HTTP, manipularea parametrilor de URL, antetelor, sesiunilor, cookie-urilor și gestionarea erorilor. Activitatea acoperă următoarele aspecte cheie:
+
+- **Parametri în URL și antete:** Construirea cererilor GET cu parametri de interogare (params) și personalizarea antetului User-Agent.
+
+- **Trimiterea datelor:** Transmiterea datelor de tip JSON (json=data) și de tip formular (data=data) prin cereri POST.
+
+- **Tratarea codurilor de stare:** Verificarea codurilor HTTP (succes, erori client 4xx, erori server 5xx) folosind raise_for_status() și gestionarea excepțiilor de tip requests.HTTPError.
+
+- **Redirecționări și istoricul cererilor:** Analiza istoricului de redirecționare (r.history) și determinarea URL-ului final.
+
+- **Sesiuni și Cookie-uri:** Compararea comportamentului unei sesiuni persistente (requests.Session()) cu apelurile simple requests.get() în ceea ce privește salvările de cookie-uri.
+
+- **Generarea rapoartelor HTTP și Autentificare:** Construirea funcției report(path) pentru sintetizarea metadatelor unei pagini web (stare, timp de răspuns, tip de conținut) și crearea funcției check_login(user, password) pentru verificarea autentificării de bază (*Basic Auth*).
+
+![captură](media/image1.png)
+
+*Fig. 7.1*
+
+![captură](media/image2.png)
+
+*Fig. 7.2*
+
+![captură](media/image3.png)
+
+*Fig. 7.3*
+
+![captură](media/image4.png)
+
+*Fig. 7.4*
+
+## Concluzii
+
+Proiectul aferent Lucrării de laborator Nr. 7 a fost completat cu succes, fiind dezvoltat și testat modulul httpstools.py. Au fost consolidate competențele practice privind interacțiunea avansată cu servicii Web prin biblioteci Python, gestiunea sesiunilor, securitatea transmiterii cookie-urilor, izolarea erorilor de rețea cu blocuri try / except și formatarea rapoartelor de diagnoză HTTP.
+
+## Bibliografie
+
+1.  Documentația oficială Python — *Requests: HTTP for Humans*, Disponibil online: <https://requests.readthedocs.io/>.
+
+2.  Serviciul public de testare a cererilor HTTP — *HTTPBin*, Disponibil online: <https://httpbin.org/>.
+
+---
+
+## Cod sursă
+
+### httpstools.py
+
+```python
 import requests
 BASE = "https://www.google.com"
 PATHS = ["/get", "/redirect/2", "/delay/1", "/status/404", "/delay/5"]
@@ -123,3 +181,4 @@ def check_login(user, password):
 
 if __name__ == "__main__":
     main()
+```
