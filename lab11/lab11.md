@@ -14,37 +14,25 @@
 
 În cadrul acestei lucrări de laborator s-a dezvoltat și testat modulul arsenal/windows în depozitul Git Tehnici-de-Programare. Scopul principal a fost modelarea proceselor și a evenimentelor unui sistem Windows ca obiecte în Python: clasele Proces și Eveniment, definite cu @dataclass, fiecare cu metoda e_suspect, prin care obiectul decide singur dacă este suspect (un proces pornit din folderele Temp sau Roaming; un eveniment cu ID-ul 4625, 1102 sau 7045 ori cu nivelul critical). Datele au fost încărcate din fișierele procese.json și evenimente.json prin despachetarea dicționarelor (Proces(**d)). Apoi a fost realizată clasa Inventar, cu constructorul alternativ din_json (@classmethod), metodele suspecte() și pe_user() și un raport de alarme, afișat în format text sau în format JSON (argparse, opțiunea --json, funcția asdict). Codul a fost validat prin teste automate (pytest), iar rezultatele au fost trimise în depozitul remote de pe GitHub.
 
-![captură](media/image1.png)
-
 *Fig-11.1*
 
 În această imagine este ilustrat codul scris în fișierul arsenal/windows/inventar.py pentru clasele Proces și Eveniment. Se observă rularea python3 -m arsenal.windows.inventar, care afișează 3120 update.exe și reprezentarea obiectului Proces(pid=3120, nume='update.exe', ...), generată automat de @dataclass. A doua rulare, fără argument, a dat eroarea „the following arguments are required: capturi”, deoarece fișierul conținea deja funcția main() cu argparse. Comanda cat arsenal/windows/inventar.py arată începutul fișierului: importurile, constantele CAI_SUSPECTE și SUSPECTE_ID, metoda e_suspect a clasei Proces (any(c in self.cale for c in CAI_SUSPECTE)) și clasa Eveniment, a cărei metodă e_suspect întoarce True dacă ID-ul se află în SUSPECTE_ID sau nivelul este „critical”.
-
-![captură](media/image6.png)
 
 *Fig-11.2*
 
 Imaginea continuă conținutul fișierului inventar.py: funcțiile procese_din_json și evenimente_din_json, care construiesc liste de obiecte cu Proces(**d) și Eveniment(**d) pornind de la json.load; clasa Inventar, cu constructorul alternativ din_json (@classmethod, care primește cls), metoda __len__ și metodele de interogare suspecte() și pe_user() (gruparea proceselor pe utilizator cu setdefault); începutul funcției main(), cu argparse (argumentul capturi și opțiunea --json).
 
-![captură](media/image5.png)
-
 *Fig-11.3*
 
 În această imagine se vede finalul funcției main(): cu opțiunea --json se construiește un dicționar cu cheile suspecte și alarma (obiectele sunt convertite cu asdict) și se scrie cu json.dumps (indent=4, ensure_ascii=False), iar fără opțiune se afișează un rezumat citibil. Rularea python3 -m arsenal.windows.inventar arsenal/windows/start dă rezultatul așteptat: Procese: 7 | suspecte: 2, cu update.exe (pid 3120, din Temp) și svch0st.exe (pid 3890, din Roaming), apoi Evenimente: 8 | alarma: 5, adică trei evenimente 4625 (logon eșuat), evenimentul 7045 (serviciu instalat: WinUpdateSvc) și evenimentul 1102 (jurnalul de audit a fost șters). Ultima comandă rulează raportul cu opțiunea --json.
-
-![captură](media/image4.png)
 
 *Fig-11.4*
 
 Imaginea prezintă continuarea ieșirii în format JSON: lista suspecte, cu cele două procese (pid, nume, user, cale), și lista alarma, cu evenimentele 4625 (de trei ori, nivel warning, cont administrator), 7045 (sursa System, contul SYSTEM, mesajul „A service was installed: WinUpdateSvc”) și începutul evenimentului 1102, de nivel critical. Câmpurile din JSON corespund câmpurilor claselor Proces și Eveniment.
 
-![captură](media/image3.png)
-
 *Fig-11.5*
 
 Imaginea arată finalul ieșirii JSON (evenimentul 1102, nivel critical, mesajul „The audit log was cleared”), apoi crearea fișierului test_inventar.py cu nano și rularea python3 -m pytest -q arsenal/windows/test_inventar.py (3 passed in 0.03s). Urmează versionarea codului: git add arsenal/ și git commit -m „Lab 11: obiecte si clase”, care a adăugat patru fișiere (inventar.py, procese.json, evenimente.json și test_inventar.py), apoi două încercări de git push, respinse de GitHub (! [rejected] main -> main (fetch first)), deoarece depozitul remote conținea modificări care lipseau local.
-
-![captură](media/image2.png)
 
 *Fig-11.6*
 
